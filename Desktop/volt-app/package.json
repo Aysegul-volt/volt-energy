@@ -1,0 +1,8 @@
+{
+  "name": "volt-prototype",
+  "private": true,
+  "scripts": {
+    "start": "bash start.sh",
+    "serve": "bash start.sh"
+  }
+}

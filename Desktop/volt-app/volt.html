@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Volt — Energy Customer App Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="volt.css">
+</head>
+<body>
+
+<div class="rig">
+  <div class="rig-header">
+    <div class="eyebrow">Etkileşimli Prototip</div>
+    <h1>Volt — Dijital Perakende Enerji Müşteri Uygulaması</h1>
+    <p>Gerçek navigasyonu keşfedin. Aşağıdaki hesap durumunu değiştirerek uygulamanın izin modelinin canlı olarak nasıl uyum sağladığını görün — kartlar kilitlenir, sekmeler değişir ve ekranlar üretim ortamındaki gibi yeniden render olur.</p>
+  </div>
+
+  <div class="controls">
+    <div class="control-group">
+      <span class="control-label">Hesap</span>
+      <div class="seg" id="seg-user">
+        <button data-user="guest" class="active">Misafir</button>
+        <button data-user="registered">Kayıtlı</button>
+        <button data-user="subscriber">Abone</button>
+        <button data-user="corporate">Kurumsal</button>
+      </div>
+    </div>
+    <div class="control-group">
+      <span class="control-label">Görünüm</span>
+      <div class="seg" id="seg-theme">
+        <button data-theme="light" class="active">Açık</button>
+        <button data-theme="dark">Koyu</button>
+      </div>
+    </div>
+    <div class="control-group">
+      <button class="seg" id="btn-restart" style="border:none;background:rgba(255,255,255,.08);color:#C7CBD6;font-size:12px;font-weight:700;padding:9px 13px;border-radius:10px;cursor:pointer;font-family:inherit;">↺ Yeniden Başlat</button>
+    </div>
+  </div>
+
+  <div class="phone" data-theme="light" id="phone">
+    <div class="notch"></div>
+    <div class="statusbar">
+      <span id="clock">9:41</span>
+      <div class="icons">
+        <svg viewBox="0 0 18 12" width="17" height="11" fill="currentColor"><rect width="3" height="5" y="7" rx="0.5"/><rect width="3" height="7" x="4" y="5" rx="0.5"/><rect width="3" height="9" x="8" y="3" rx="0.5"/><rect width="3" height="12" x="12" y="0" rx="0.5"/></svg>
+        <svg viewBox="0 0 24 12" width="22" height="11" fill="currentColor"><rect x="0.5" y="0.5" width="21" height="11" rx="2.5" fill="none" stroke="currentColor"/><rect x="2" y="2" width="14" height="8" rx="1"/><rect x="22.5" y="4" width="1.5" height="4" rx="0.7"/></svg>
+      </div>
+    </div>
+    <div class="screen-area" id="screen-area"></div>
+    <div class="tabbar" id="tabbar"></div>
+  </div>
+</div>
+
+<script src="volt.js"></script>
+</body>
+</html>

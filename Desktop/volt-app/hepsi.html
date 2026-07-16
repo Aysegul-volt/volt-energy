@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Volt — Tüm Ekranlar (Figma Export)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="volt.css">
+<style>
+/* —— Figma export galeri düzeni —— */
+*,*::before,*::after{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0; padding:0;
+  display:block;
+  font-family:Inter,-apple-system,BlinkMacSystemFont,sans-serif;
+  background:#0d0e12;
+  color:#EDEFF3;
+  min-height:100vh;
+}
+
+.hepsi-header{
+  position:sticky; top:0; z-index:100;
+  padding:20px 28px 16px;
+  background:rgba(13,14,18,.92);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.hepsi-header h1{
+  margin:0 0 6px; font-size:22px; font-weight:800; letter-spacing:-.02em;
+}
+.hepsi-header p{margin:0; font-size:13px; color:#9BA1B4; line-height:1.5; max-width:720px;}
+.hepsi-meta{margin-top:10px; font-size:12px; color:#4CAF50; font-weight:600;}
+.hepsi-nav{
+  display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;
+}
+.hepsi-nav a{
+  padding:6px 12px; border-radius:999px; font-size:11px; font-weight:600;
+  color:#C7CBD6; text-decoration:none;
+  background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.08);
+}
+.hepsi-nav a:hover{background:rgba(255,255,255,.12); color:#fff;}
+
+.hepsi-gallery{
+  display:flex; flex-wrap:wrap; gap:32px 24px;
+  padding:28px; align-items:flex-start; justify-content:flex-start;
+}
+
+.hepsi-item{
+  flex:0 0 auto;
+  scroll-margin-top:100px;
+}
+.hepsi-label{margin-bottom:12px; max-width:390px;}
+.hepsi-section{
+  display:block; font-size:10px; font-weight:700; letter-spacing:.1em;
+  text-transform:uppercase; color:#4CAF50; margin-bottom:4px;
+}
+.hepsi-title{
+  margin:0; font-size:13px; font-weight:700; color:#EDEFF3;
+  line-height:1.35; letter-spacing:-.01em;
+}
+
+/* Telefon — volt.css override (rig dışında) */
+.hepsi-phone{
+  width:390px; height:844px;
+  border-radius:56px;
+  border:10px solid #0a0a0c;
+  box-shadow:0 32px 64px -16px rgba(0,0,0,.55);
+  position:relative; overflow:hidden;
+  display:flex; flex-direction:column;
+  flex-shrink:0;
+}
+.hepsi-phone .statusbar{position:relative; z-index:20;}
+.hepsi-screen-area{
+  flex:1; position:relative; overflow:hidden;
+  background:var(--bg);
+}
+.hepsi-screen-area .screen{
+  position:absolute; inset:0;
+  overflow-y:auto; -webkit-overflow-scrolling:touch;
+  background:var(--bg);
+  padding-bottom:120px;
+  animation:none !important;
+}
+.hepsi-screen-area .screen-dim{opacity:1; filter:none; pointer-events:none;}
+.hepsi-phone{
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;
+}
+.hepsi-phone[data-theme="light"]{
+  --ink-soft:#4A4F57;
+  --ink-faint:#5E646C;
+  --sub-ink:#3D4A5C;
+  --sub-ink-soft:#64748B;
+}
+.hepsi-phone[data-theme="dark"]{
+  --ink-soft:#C8CDD4;
+  --ink-faint:#A0A6AE;
+  --sub-ink:#E2E8F0;
+  --sub-ink-soft:#94A3B8;
+}
+.hepsi-phone .card-title{color:var(--ink);}
+.hepsi-phone .metric-col .lbl{color:var(--ink-soft);}
+.hepsi-phone .mini-row .who .n{color:var(--ink);}
+.hepsi-phone .filter-chip{color:var(--ink);}
+.hepsi-phone .sub-title{color:var(--ink);}
+.hepsi-phone .sub-desc{color:var(--ink-soft);}
+.hepsi-phone .sub-phase-tab .sub-phase-label{color:var(--sub-ink);}
+.hepsi-phone .sub-phase-tab.active .sub-phase-label{color:var(--sub-indigo);}
+.hepsi-phone .field label{color:var(--sub-ink);}
+.hepsi-phone .optcard .d{color:var(--sub-ink-soft);}
+.hepsi-phone .tabbar button{color:var(--ink-soft);}
+.hepsi-phone .tabbar button.active{color:#2e7d32;}
+.hepsi-screen-area .fullcover{
+  position:absolute; inset:0; z-index:60;
+  display:flex; flex-direction:column;
+  animation:none !important;
+}
+.hepsi-screen-area .sheet-backdrop,
+.hepsi-screen-area .sheet{
+  position:absolute; animation:none !important;
+}
+.hepsi-screen-area .sheet-backdrop{inset:0; z-index:50;}
+.hepsi-screen-area .sheet{
+  left:0; right:0; bottom:0; z-index:51;
+  max-height:88%;
+}
+.hepsi-tabbar{
+  position:absolute; left:16px; right:16px; bottom:16px;
+  z-index:30;
+}
+
+/* Stub — volt.js uyumluluğu */
+#volt-stub{display:none!important;}
+</style>
+</head>
+<body>
+
+<header class="hepsi-header">
+  <h1>Volt — Tüm Ekranlar</h1>
+  <p>Figma'ya aktarmak için bu sayfayı tarayıcıda açın, ardından <strong>html.to.design</strong> eklentisiyle içe aktarın. Tüm ekranlar yan yana render edilmiştir.</p>
+  <div class="hepsi-meta">Toplam: <span id="hepsi-count">…</span></div>
+  <nav class="hepsi-nav" id="hepsi-nav"></nav>
+</header>
+
+<main class="hepsi-gallery" id="hepsi-gallery"></main>
+
+<!-- volt.js için gizli stub -->
+<div id="volt-stub">
+  <div id="phone" data-theme="light">
+    <span id="clock">9:41</span>
+    <div id="screen-area"></div>
+    <div id="tabbar"></div>
+  </div>
+  <div id="seg-user"></div>
+  <div id="seg-theme"></div>
+  <button id="btn-restart" type="button"></button>
+</div>
+
+<script>window.HEPSI_MODE = true;</script>
+<script src="volt.js"></script>
+<script src="hepsi-gallery.js"></script>
+<script>
+(function(){
+  buildHepsiGallery();
+
+  const sections = [...new Set([...document.querySelectorAll('.hepsi-item')].map(el=>el.dataset.section))];
+  const nav = document.getElementById('hepsi-nav');
+  nav.innerHTML = sections.map(s=>{
+    const id = 'sec-' + s.replace(/[^a-z0-9]+/gi,'-').toLowerCase();
+    document.querySelectorAll(`[data-section="${s}"]`).forEach(el=>{ el.id = el.id || id + '-' + Math.random().toString(36).slice(2,6); });
+    const first = document.querySelector(`[data-section="${s}"]`);
+    if(first) first.id = id;
+    return `<a href="#${id}">${s}</a>`;
+  }).join('');
+})();
+</script>
+</body>
+</html>

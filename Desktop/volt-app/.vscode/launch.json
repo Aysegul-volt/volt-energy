@@ -1,0 +1,21 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "chrome",
+      "request": "launch",
+      "name": "Volt Prototip (index.html)",
+      "url": "http://localhost:5500/index.html",
+      "webRoot": "${workspaceFolder}",
+      "preLaunchTask": "Start Volt Server"
+    },
+    {
+      "type": "chrome",
+      "request": "launch",
+      "name": "Volt Tüm Ekranlar (hepsi.html)",
+      "url": "http://localhost:5500/hepsi.html",
+      "webRoot": "${workspaceFolder}",
+      "preLaunchTask": "Start Volt Server"
+    }
+  ]
+}
