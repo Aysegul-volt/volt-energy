@@ -1049,6 +1049,13 @@ function tipsResultsHTML(list){
     <h2 class="section-title">Tüm İpuçları</h2>
     <div class="grid2">
       ${gridList.map(t=>tipCardHTML(t)).join('')}
+    </div>
+
+    <h2 class="section-title" style="margin-top:22px;">Volt Hakkında</h2>
+    <div class="group" style="margin-top:0;">
+      ${settingsRow(I.info, '#2E7D32', 'Biz kimiz?', 'Volt, tüketiminizi daha şeffaf ve verimli yönetmenize yardımcı olan dijital enerji platformudur.', `push('about-volt')`)}
+      ${settingsRow(I.shield, '#1FAA59', 'Ön ödemeniz nerede tutuluyor?', 'Ön ödemeleriniz, mevzuata uygun korumalı hesaplarda ve Volt bakiyesinden ayrı tutulur.', `push('prepayment-info')`)}
+      ${settingsRow(I.file, '#FF8A1E', 'KVKK haklarınız', 'Verilerinize erişme, düzeltme, silme ve işlenmesine itiraz etme haklarına sahipsiniz.', `push('privacy')`)}
     </div>`;
 }
 function renderTipsInPlace(){
@@ -1231,7 +1238,10 @@ function ScreenProfile(){
         </div>
         <div class="chev">${I.chev}</div>
       </div>
+    </div>
 
+    <!-- 6. DESTEK -->
+    <div class="group">
       <div class="settings-row" onclick="isRegPlus() ? openModal('chat') : openModal('subscribe')">
         <div class="ic" style="background:#1FAA59">${I.chat}</div>
         <div class="lbl">
@@ -1240,6 +1250,8 @@ function ScreenProfile(){
         </div>
         <div class="chev">${I.chev}</div>
       </div>
+      ${settingsRow(I.file, '#FF8A1E', 'Ticket Aç', 'Talebinizi oluşturun ve durumunu takip edin', `push('support-ticket')`)}
+      ${settingsRow(I.info, '#2E7D32', 'Sık Sorulan Sorular', 'Abonelik, ödeme ve uygulama hakkında hızlı yanıtlar', `push('faq')`)}
     </div>
 
     <!-- 7. ÇIKIŞ YAP -->
@@ -1543,6 +1555,56 @@ function ScreenPrivacy(){
   </div>`;
 }
 
+function ScreenAboutVolt(){
+  return `${navTop('Biz Kimiz?')}
+  <div class="pad" style="padding-top:2px;">
+    <div class="card" style="cursor:default;">
+      <div class="card-title" style="margin-bottom:8px;color:var(--green);">⚡ VOLT</div>
+      <p style="font-size:13px;color:var(--ink-soft);line-height:1.6;margin:0;">Volt, enerji tüketimini anlaşılır hale getiren; fiyatları, tüketimi ve tasarruf fırsatlarını tek yerde sunan dijital enerji platformudur. Amacımız herkesin enerjisini daha bilinçli ve verimli yönetebilmesidir.</p>
+    </div>
+  </div>`;
+}
+
+function ScreenPrepaymentInfo(){
+  return `${navTop('Ön Ödemeniz')}
+  <div class="pad" style="padding-top:2px;">
+    <div class="card" style="cursor:default;">
+      <div class="card-title" style="margin-bottom:8px;color:var(--green);">🛡️ GÜVENLE KORUNUR</div>
+      <p style="font-size:13px;color:var(--ink-soft);line-height:1.6;margin:0;">Ön ödemeniz, ilgili mevzuata uygun şekilde korumalı müşteri hesaplarında tutulur. Volt’un işletme bakiyesinden ayrı izlenir ve yalnızca elektrik tedarik hizmetiniz kapsamında kullanılır.</p>
+    </div>
+  </div>`;
+}
+
+function ScreenSupportTicket(){
+  return `${navTop('Ticket Aç')}
+  <div class="pad" style="padding-top:2px;">
+    <p class="metric-sub" style="margin-bottom:14px;">Talebinizi iletin; destek ekibimiz size en kısa sürede dönüş yapsın.</p>
+    <div class="card" style="cursor:default;">
+      <div class="field"><label>Konu</label><input placeholder="Örn. Fatura hakkında"></div>
+      <div class="field"><label>Mesajınız</label><textarea placeholder="Talebinizi kısaca anlatın" style="width:100%;min-height:120px;padding:12px;border-radius:12px;border:1px solid var(--hairline);background:var(--surface);color:var(--ink);font:inherit;resize:vertical;"></textarea></div>
+      <button class="btn-primary" onclick="showToast('Ticket oluşturuldu: #VLT-2048')">Talebi Gönder</button>
+    </div>
+  </div>`;
+}
+
+function ScreenFAQ(){
+  const items = [
+    ['Abonelik başvurusu ne kadar sürer?', 'Başvuru adımları ortalama 9 dakika içinde tamamlanır.'],
+    ['Ön ödemem güvende mi?', 'Evet. Ön ödemeniz korumalı müşteri hesaplarında ayrı olarak tutulur.'],
+    ['Fatura tahmini nasıl hesaplanır?', 'Sayaç tüketiminiz, güncel tarifeniz ve yasal bedeller birlikte hesaplanır.'],
+    ['Verilerimi nasıl silebilirim?', 'KVKK ve Gizlilik ekranından silme talebi oluşturabilirsiniz.']
+  ];
+  return `${navTop('Sık Sorulan Sorular')}
+  <div class="pad" style="padding-top:2px;">
+    <div class="group">
+      ${items.map(([q,a])=>`<details class="settings-row" style="display:block;padding:15px 16px;cursor:pointer;">
+        <summary style="font-size:13.5px;font-weight:700;color:var(--ink);list-style:none;">${q}</summary>
+        <p style="font-size:12.5px;color:var(--ink-soft);line-height:1.55;margin:10px 0 0;">${a}</p>
+      </details>`).join('')}
+    </div>
+  </div>`;
+}
+
 function ScreenUserInfo(){
   const title = isB2B() ? 'Kurumsal Hesap Bilgileri' : 'Kişisel Bilgiler';
   return `${navTop(title)}
@@ -1619,6 +1681,7 @@ const Screens = {
   tips: ScreenTips, video: ScreenVideo,
   profile: ScreenProfile, savings: ScreenSavings, devices: ScreenDevices, 'billing-profile': ScreenBillingProfile, invoice: ScreenInvoice,
   goals: ScreenGoals, 'notif-settings': ScreenNotifSettings, language: ScreenLanguage, privacy: ScreenPrivacy,
+  'about-volt': ScreenAboutVolt, 'prepayment-info': ScreenPrepaymentInfo, 'support-ticket': ScreenSupportTicket, faq: ScreenFAQ,
   'user-info': ScreenUserInfo // <-- YENİ: Profil resmine tıklayınca açılacak ekran
 };
 

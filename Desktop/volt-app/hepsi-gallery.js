@@ -195,6 +195,10 @@
       { screen:'notif-settings', label:'Bildirim Tercihleri', users:['registered','subscriber','corporate'] },
       { screen:'language', label:'Dil Seçimi', users:['registered','subscriber','corporate'] },
       { screen:'privacy', label:'Gizlilik (KVKK)', users:['registered','subscriber','corporate'] },
+      { screen:'about-volt', label:'Biz Kimiz?', users:['registered','subscriber','corporate'] },
+      { screen:'prepayment-info', label:'Ön Ödeme Güvencesi', users:['registered','subscriber','corporate'] },
+      { screen:'support-ticket', label:'Ticket Aç', users:['registered','subscriber','corporate'] },
+      { screen:'faq', label:'Sık Sorulan Sorular', users:['registered','subscriber','corporate'] },
       { screen:'user-info', label:'Kişisel Bilgiler', users:['subscriber'] },
       { screen:'user-info', label:'Kurumsal Hesap Bilgileri', users:['corporate'] },
     ];
